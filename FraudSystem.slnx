@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/api/">
+    <Project Path="api/FraudSystem.API/FraudSystem.API.csproj" />
+  </Folder>
+  <Folder Name="/modules/">
+    <Project Path="modules/FraudSystem.Application/FraudSystem.Application.csproj" />
+    <Project Path="modules/FraudSystem.Domain/FraudSystem.Domain.csproj" />
+    <Project Path="modules/FraudSystem.Infrastructure/FraudSystem.Infrastructure.csproj" />
+  </Folder>
+</Solution>
