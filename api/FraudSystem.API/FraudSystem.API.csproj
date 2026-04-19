@@ -14,4 +14,8 @@
       <ProjectReference Include="..\..\modules\FraudSystem.Infrastructure\FraudSystem.Infrastructure.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Controllers\" />
+    </ItemGroup>
+
 </Project>

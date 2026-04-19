@@ -7,15 +7,15 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="Persistence\Repositories\" />
-    </ItemGroup>
-
-    <ItemGroup>
       <PackageReference Include="AWSSDK.DynamoDBv2" Version="4.0.17.6" />
       <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0-preview.2.26159.112" />
       <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.0-preview.2.26159.112" />
       <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.0-preview.2.26159.112" />
       <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0-preview.2.26159.112" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\FraudSystem.Domain\FraudSystem.Domain.csproj" />
     </ItemGroup>
 
 </Project>

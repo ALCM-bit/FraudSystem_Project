@@ -1,0 +1,18 @@
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: fraudsys-dynamodb
+    user: root
+    ports:
+      - "8000:8000"
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
+    volumes:
+      - dynamodb-data:/home/dynamodblocal/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/shell/ || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  dynamodb-data:

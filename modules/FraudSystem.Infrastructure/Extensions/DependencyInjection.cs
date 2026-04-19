@@ -17,21 +17,19 @@ public static class DependencyInjection
         services.AddSingleton<IAmazonDynamoDB>(sp =>
         {
             var settings =  sp.GetRequiredService<IOptions<DynamoDbSettings>>().Value;
-            
             var config = new AmazonDynamoDBConfig();
 
             if (!string.IsNullOrWhiteSpace(settings.ServiceUrl))
             {
                 config.ServiceURL = settings.ServiceUrl;
+                return new AmazonDynamoDBClient(config);
             }
             
-            return new AmazonDynamoDBClient("local", "local", config);
+            return new AmazonDynamoDBClient(config);
         });
 
         services.AddSingleton<DynamoDBContext>();
         //services.AddScoped<IAccountRepository, AccountRepositury>();
-        services.AddHostedService<DynamoDbBootstrapper>();
-        
         return services;
     }
 }
