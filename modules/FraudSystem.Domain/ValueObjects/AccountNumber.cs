@@ -4,9 +4,9 @@ namespace FraudSystem.Domain.ValueObjects;
 
 public class AccountNumber
 {
-    public double Number { get; }
+    public string Number { get; }
     
-    public AccountNumber(double number)
+    public AccountNumber(string number)
     {
         if (!IsValid(number))
         {
@@ -16,5 +16,5 @@ public class AccountNumber
         Number = number;
     }
     
-    private bool IsValid(double number) => number >= 0;
+    private bool IsValid(string number) => number.Length > 0;
 }

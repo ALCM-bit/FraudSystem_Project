@@ -4,9 +4,9 @@ namespace FraudSystem.Domain.ValueObjects;
 
 public class Agency
 {
-    public int Number { get; }
+    public string Number { get; }
     
-    public Agency(int number)
+    public Agency(string number)
     {
         if (!IsValid(number))
         {
@@ -16,6 +16,6 @@ public class Agency
         Number = number;
     }
 
-    private bool IsValid(int number) => number >= 0;
+    private bool IsValid(string number) => number.Length > 0;
 
 }
