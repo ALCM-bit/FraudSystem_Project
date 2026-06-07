@@ -35,4 +35,13 @@ public class AccountRepository(IDynamoDBContext _dbContext) : IAccountRepository
 
         return document.ToDomain();
     }
+
+    public async Task Delete(string agency, string accountNumber)
+    {
+        var document = await _dbContext.LoadAsync<AccountDocument>(
+            agency,
+            accountNumber);
+        
+        await _dbContext.DeleteAsync(document);
+    }
 }

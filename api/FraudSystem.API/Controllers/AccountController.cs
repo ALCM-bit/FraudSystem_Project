@@ -1,16 +1,25 @@
 using FraudSystem.Application.UseCases.AccountUseCases.CreateAccount;
+using FraudSystem.Application.UseCases.AccountUseCases.DeleteAccount;
 using FraudSystem.Application.UseCases.AccountUseCases.GetAccount;
+using FraudSystem.Application.UseCases.AccountUseCases.UpdateLimit;
+using FraudSystem.Domain.ValueObjects;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FraudSystem.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class AccountController(GetAccountUseCase getAccountUseCase, CreateAccountUseCase createAccountUseCase, UpdateLimitUseCase updateLimitUseCase): ControllerBase
+public class AccountController(GetAccountUseCase getAccountUseCase, CreateAccountUseCase createAccountUseCase, UpdateLimitUseCase updateLimitUseCase, DeleteAccountUseCase deleteAccountUseCase): ControllerBase
 {
-    [HttpGet]
-    public async Task<IActionResult> GetAccount([FromQuery] GetAccountRequest request)
+    [HttpGet("{agency}/{accountNumber}")]
+    public async Task<IActionResult> GetAccount([FromRoute] string agency, [FromRoute] string accountNumber)
     {
+        var request = new GetAccountRequest()
+        {
+            Agency = agency,
+            AccountNumber = accountNumber
+        };
+        
         var response = await getAccountUseCase.ExecuteAsync(request);
         return Ok(response);
     }
@@ -19,13 +28,26 @@ public class AccountController(GetAccountUseCase getAccountUseCase, CreateAccoun
     public async Task<IActionResult> PutAccount([FromBody] CreateAccountRequest request)
     {
         await createAccountUseCase.ExecuteAsync(request);
-        return Ok();
+        return NoContent();
     }
 
     [HttpPatch]
     public async Task<IActionResult> PatchAccount([FromBody] UpdateLimitRequest request)
     {
         await updateLimitUseCase.ExecuteAsync(request);
-        return Ok();
+        return NoContent();
+    }
+
+    [HttpDelete("{agency}/{accountNumber}")]
+    public async Task<IActionResult> DeleteAccount([FromRoute] string agency, [FromRoute] string accountNumber)
+    {
+        var request = new DeleteAccountRequest()
+        {
+            Agency = agency,
+            AccountNumber = accountNumber
+        };
+        
+        await deleteAccountUseCase.ExecuteAsync(request);
+        return NoContent();
     }
 }

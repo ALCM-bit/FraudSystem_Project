@@ -7,5 +7,5 @@ public interface IAccountRepository
     public Task Create(Account account);
     public Task<Account?> GetByAgencyAndAccount(string agency, string accountNumber);
     public Task<Account> UpdatePixLimit(Account account);
-    
+    public Task Delete(string agency, string accountNumber);
 }
