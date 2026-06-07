@@ -1,0 +1,15 @@
+using FraudSystem.Application.Interfaces.UseCase;
+using FraudSystem.Domain.Entities;
+using FraudSystem.Domain.Interfaces.Repository;
+using FraudSystem.Domain.ValueObjects;
+
+namespace FraudSystem.Application.UseCases.AccountUseCases.CreateAccount;
+
+public class CreateAccountUseCase(IAccountRepository accountRepository) : IUseCase<CreateAccountRequest>
+{
+    public async Task ExecuteAsync(CreateAccountRequest request)
+    {
+        var account = new Account(new Cpf(request.Cpf), new Agency(request.Agency), new AccountNumber(request.AccountNumber), request.TransactionPixLimit);
+        await accountRepository.Create(account);
+    }
+}
