@@ -1,3 +1,4 @@
+using FraudSystem.Application.Interfaces.UseCase;
 using FraudSystem.Application.UseCases.AccountUseCases.CreateAccount;
 using FraudSystem.Application.UseCases.AccountUseCases.DeleteAccount;
 using FraudSystem.Application.UseCases.AccountUseCases.GetAccount;
@@ -9,7 +10,11 @@ namespace FraudSystem.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class AccountController(GetAccountUseCase getAccountUseCase, CreateAccountUseCase createAccountUseCase, UpdateLimitUseCase updateLimitUseCase, DeleteAccountUseCase deleteAccountUseCase): ControllerBase
+public class AccountController(
+    IUseCase<GetAccountRequest, GetAccountResponse> getAccountUseCase, 
+    IUseCase<CreateAccountRequest> createAccountUseCase, 
+    IUseCase<UpdateLimitRequest> updateLimitUseCase, 
+    IUseCase<DeleteAccountRequest>  deleteAccountUseCase): ControllerBase
 {
     [HttpGet("{agency}/{accountNumber}")]
     public async Task<IActionResult> GetAccount([FromRoute] string agency, [FromRoute] string accountNumber)
@@ -28,7 +33,7 @@ public class AccountController(GetAccountUseCase getAccountUseCase, CreateAccoun
     public async Task<IActionResult> PutAccount([FromBody] CreateAccountRequest request)
     {
         await createAccountUseCase.ExecuteAsync(request);
-        return NoContent();
+        return Created();
     }
 
     [HttpPatch]
