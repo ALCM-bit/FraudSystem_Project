@@ -1,3 +1,4 @@
+using System.Data;
 using FraudSystem.Domain.Exceptions;
 using FraudSystem.Domain.ValueObjects;
 
@@ -28,4 +29,18 @@ public class Account : Entity
         TransactionPixLimit = newLimit;
     }
 
+    public void DebitPixLimit(decimal transactionAmount)
+    {
+        if (transactionAmount <= 0)
+        {
+            throw new DomainException("The amount of pix limit cannot be negative or 0.");
+        }
+
+        if (TransactionPixLimit < transactionAmount)
+        {
+            throw new DomainException("The amount requested exceeds the amount of pix limit avaliable.");
+        }
+        
+        TransactionPixLimit = TransactionPixLimit - transactionAmount;
+    }
 }
