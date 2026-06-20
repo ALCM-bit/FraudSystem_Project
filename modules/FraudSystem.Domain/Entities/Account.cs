@@ -1,4 +1,3 @@
-using System.Data;
 using FraudSystem.Domain.Exceptions;
 using FraudSystem.Domain.ValueObjects;
 
