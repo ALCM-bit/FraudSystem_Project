@@ -3,7 +3,7 @@ using FraudSystem.Domain.ValueObjects;
 
 namespace FraudSystem.Domain.Entities;
 
-public class Account : Entity
+public class Account :  IEquatable<Account>
 {
     public Cpf Cpf { get; }
     public Agency Agency { get; }
@@ -17,6 +17,11 @@ public class Account : Entity
         AccountNumber = accountNumber;
         TransactionPixLimit = transactionPixLimit;
     }
+    
+    public bool Equals(Account? other) => 
+        other is not null && 
+        ((ReferenceEquals(this, other)) ||
+         (Agency.Equals(other.Agency) && AccountNumber.Equals(other.AccountNumber)));
 
     public void UpdatePixLimit(decimal newLimit)
     {
