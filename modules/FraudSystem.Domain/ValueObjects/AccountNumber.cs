@@ -2,7 +2,7 @@ using FraudSystem.Domain.Exceptions;
 
 namespace FraudSystem.Domain.ValueObjects;
 
-public class AccountNumber
+public sealed class AccountNumber : ValueObject
 {
     public string Number { get; }
     
@@ -17,4 +17,9 @@ public class AccountNumber
     }
     
     private bool IsValid(string number) => number.Length > 0;
+    
+    protected override IEnumerable<object> GetEqualityComponents()
+    {
+        yield return Number;
+    }
 }
