@@ -1,13 +1,12 @@
 using FraudSystem.Application.Interfaces.UseCase;
-using FraudSystem.Application.UseCases.AccountUseCases.GetAccount;
 using FraudSystem.Domain.Exceptions;
 using FraudSystem.Domain.Interfaces.Repository;
 
 namespace FraudSystem.Application.UseCases.TransactionUseCase.ExecuteTransaction;
 
-public class ExecuteTransactionUseCase(IAccountRepository accountRepository) : IUseCase<TransactionRequest>
+public class ExecuteTransactionUseCase(IAccountRepository accountRepository) : IUseCase<TransactionRequest, TransactionResponse>
 {
-    public async Task ExecuteAsync(TransactionRequest request)
+    public async Task<TransactionResponse> ExecuteAsync(TransactionRequest request)
     {
         var account = await accountRepository.GetByAgencyAndAccount(request.AgencyNumber, request.AccountNumber);
 
@@ -19,5 +18,11 @@ public class ExecuteTransactionUseCase(IAccountRepository accountRepository) : I
         account.DebitPixLimit(request.TransactionAmount);
 
         await accountRepository.UpdatePixLimit(account);
+        
+        return new TransactionResponse {
+            AgencyNumber = account.Agency.Number,
+            AccountNumber = account.AccountNumber.Number,
+            TransactionPixLimit = account.TransactionPixLimit,
+        };
     }
 }

@@ -17,7 +17,7 @@ public static class DependencyInjection
         services.AddScoped<IUseCase<UpdateLimitRequest>, UpdateLimitUseCase>();
         services.AddScoped<IUseCase<DeleteAccountRequest>, DeleteAccountUseCase>();
 
-        services.AddScoped<IUseCase<TransactionRequest>, ExecuteTransactionUseCase>();
+        services.AddScoped<IUseCase<TransactionRequest, TransactionResponse>, ExecuteTransactionUseCase>();
         return services;
     }
 }
