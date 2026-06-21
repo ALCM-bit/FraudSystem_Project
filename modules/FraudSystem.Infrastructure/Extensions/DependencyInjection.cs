@@ -4,6 +4,7 @@ using FraudSystem.Domain.Interfaces.Repository;
 using FraudSystem.Infrastructure.Configuration;
 using Microsoft.Extensions.Configuration;
 using FraudSystem.Infrastructure.Persistence.Bootstrapper;
+using FraudSystem.Infrastructure.Persistence.Context;
 using FraudSystem.Infrastructure.Persistence.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -34,6 +35,8 @@ public static class DependencyInjection
             Console.WriteLine($"DynamoDB ServiceURL: {config?.ServiceURL}");
             return new DynamoDBContext(client);
         });
+        
+        services.AddSingleton<DynamoDbContext>();
         services.AddScoped<IAccountRepository, AccountRepository>();
         return services;
     }
