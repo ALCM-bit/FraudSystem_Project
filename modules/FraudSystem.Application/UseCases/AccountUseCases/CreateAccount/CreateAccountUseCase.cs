@@ -11,7 +11,7 @@ public class CreateAccountUseCase(IAccountRepository accountRepository) : IUseCa
     {
         var account = new Account(
             new Cpf(request.Cpf), 
-            new AgencyNumber(request.Agency), 
+            new AgencyNumber(request.AgencyNumber), 
             new AccountNumber(request.AccountNumber), 
             new PixLimit(request.TransactionPixLimit)
             );
