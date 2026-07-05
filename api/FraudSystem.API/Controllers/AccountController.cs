@@ -1,3 +1,4 @@
+using FraudSystem.API.DTOs;
 using FraudSystem.Application.Interfaces.UseCase;
 using FraudSystem.Application.UseCases.AccountUseCases.CreateAccount;
 using FraudSystem.Application.UseCases.AccountUseCases.DeleteAccount;
@@ -36,9 +37,16 @@ public class AccountController(
         return Created();
     }
 
-    [HttpPatch]
-    public async Task<IActionResult> PatchAccount([FromBody] UpdateLimitRequest request)
+    [HttpPatch("{agencyNumber}/{accountNumber}/limit")]
+    public async Task<IActionResult> PatchAccount([FromQuery] string agencyNumber, [FromQuery] string accountNumber, [FromBody] UpdateLimitBody body)
     {
+        var request = new UpdateLimitRequest()
+        {
+            Agency = agencyNumber,
+            AccountNumber = accountNumber,
+            NewLimit =  body.NewLimit
+        };
+        
         await updateLimitUseCase.ExecuteAsync(request);
         return NoContent();
     }
