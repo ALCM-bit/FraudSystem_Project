@@ -19,7 +19,7 @@ public class GetAccountUseCase(IAccountRepository accountRepository) : IUseCase<
             Cpf = account.Cpf.Value,
             Agency = account.AgencyNumber.Number,
             AccountNumber = account.AccountNumber.Number,
-            TransactionPixLimit = account.TransactionPixLimit,
+            TransactionPixLimit = account.TransactionPixLimit.Value,
         };
     }
 }

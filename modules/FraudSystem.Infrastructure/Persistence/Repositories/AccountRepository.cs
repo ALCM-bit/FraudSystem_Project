@@ -35,7 +35,7 @@ public class AccountRepository(IDynamoDBContext _dbContext, DynamoDbContext _con
             account.AccountNumber.Number
         );
 
-        document.TransactionPixLimit = account.TransactionPixLimit;
+        document.TransactionPixLimit = account.TransactionPixLimit.Value;
         await _dbContext.SaveAsync(document);
 
         return document.ToDomain();

@@ -21,13 +21,13 @@ public class AccountDocument
         Agencia = account.AgencyNumber.Number,
         AccountNumber = account.AccountNumber.Number,
         Cpf = account.Cpf.Value,
-        TransactionPixLimit = account.TransactionPixLimit
+        TransactionPixLimit = account.TransactionPixLimit.Value
     };
     
     public Account ToDomain() => new(
         new Cpf(Cpf),
         new AgencyNumber(Agencia), 
         new AccountNumber(AccountNumber),
-        TransactionPixLimit
+        new PixLimit(TransactionPixLimit)
     );
 }

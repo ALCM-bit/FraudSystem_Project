@@ -8,9 +8,9 @@ public class Account :  IEquatable<Account>
     public Cpf Cpf { get; }
     public AgencyNumber AgencyNumber { get; }
     public AccountNumber AccountNumber { get; }
-    public decimal TransactionPixLimit { get; private set; }
+    public PixLimit TransactionPixLimit { get; private set; }
     
-    public Account(Cpf cpf, AgencyNumber agency, AccountNumber accountNumber, decimal transactionPixLimit)
+    public Account(Cpf cpf, AgencyNumber agency, AccountNumber accountNumber, PixLimit transactionPixLimit)
     {
         Cpf = cpf;
         AgencyNumber = agency;
@@ -23,28 +23,13 @@ public class Account :  IEquatable<Account>
         ((ReferenceEquals(this, other)) ||
          (AgencyNumber.Equals(other.AgencyNumber) && AccountNumber.Equals(other.AccountNumber)));
 
-    public void UpdatePixLimit(decimal newLimit)
+    public void UpdatePixLimit(PixLimit pixLimit)
     {
-        if (newLimit < 0)
-        {
-            throw new DomainException("The amount of pix limit cannot be negative.");
-        }
-        
-        TransactionPixLimit = newLimit;
+        TransactionPixLimit =  pixLimit;
     }
 
     public void DebitPixLimit(decimal transactionAmount)
     {
-        if (transactionAmount <= 0)
-        {
-            throw new DomainException("The amount of pix limit cannot be negative or 0.");
-        }
-
-        if (TransactionPixLimit < transactionAmount)
-        {
-            throw new DomainException("The amount requested exceeds the amount of pix limit avaliable.");
-        }
-        
-        TransactionPixLimit = TransactionPixLimit - transactionAmount;
+        TransactionPixLimit = TransactionPixLimit.Debit(transactionAmount);
     }
 }

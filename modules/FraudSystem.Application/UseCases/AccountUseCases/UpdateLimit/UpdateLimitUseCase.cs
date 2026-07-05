@@ -1,6 +1,7 @@
 using FraudSystem.Application.Interfaces.UseCase;
 using FraudSystem.Domain.Exceptions;
 using FraudSystem.Domain.Interfaces.Repository;
+using FraudSystem.Domain.ValueObjects;
 
 namespace FraudSystem.Application.UseCases.AccountUseCases.UpdateLimit;
 
@@ -15,7 +16,7 @@ public class UpdateLimitUseCase(IAccountRepository accountRepository) : IUseCase
             throw new NotFoundException("Account not found");
         }
         
-        account.UpdatePixLimit(request.NewLimit);
+        account.UpdatePixLimit(new PixLimit(request.NewLimit));
         
         await accountRepository.UpdatePixLimit(account);
     }
