@@ -31,7 +31,7 @@ public class AccountRepository(IDynamoDBContext _dbContext, DynamoDbContext _con
     public async Task<Account> UpdatePixLimit(Account account)
     {
         var document = await _dbContext.LoadAsync<AccountDocument>(
-            account.Agency.Number,
+            account.AgencyNumber.Number,
             account.AccountNumber.Number
         );
 

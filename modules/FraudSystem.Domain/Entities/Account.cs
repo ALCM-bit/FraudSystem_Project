@@ -6,14 +6,14 @@ namespace FraudSystem.Domain.Entities;
 public class Account :  IEquatable<Account>
 {
     public Cpf Cpf { get; }
-    public Agency Agency { get; }
+    public AgencyNumber AgencyNumber { get; }
     public AccountNumber AccountNumber { get; }
     public decimal TransactionPixLimit { get; private set; }
     
-    public Account(Cpf cpf, Agency agency, AccountNumber accountNumber, decimal transactionPixLimit)
+    public Account(Cpf cpf, AgencyNumber agency, AccountNumber accountNumber, decimal transactionPixLimit)
     {
         Cpf = cpf;
-        Agency = agency;
+        AgencyNumber = agency;
         AccountNumber = accountNumber;
         TransactionPixLimit = transactionPixLimit;
     }
@@ -21,7 +21,7 @@ public class Account :  IEquatable<Account>
     public bool Equals(Account? other) => 
         other is not null && 
         ((ReferenceEquals(this, other)) ||
-         (Agency.Equals(other.Agency) && AccountNumber.Equals(other.AccountNumber)));
+         (AgencyNumber.Equals(other.AgencyNumber) && AccountNumber.Equals(other.AccountNumber)));
 
     public void UpdatePixLimit(decimal newLimit)
     {

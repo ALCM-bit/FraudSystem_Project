@@ -18,12 +18,12 @@ public class ExecuteTransactionUseCase(IAccountRepository accountRepository) : I
         account.DebitPixLimit(request.TransactionAmount);
 
         var newLimit = await accountRepository.DebitPixLimit(
-            account.Agency.Number,
+            account.AgencyNumber.Number,
             account.AccountNumber.Number,
             request.TransactionAmount);
         
         return new TransactionResponse {
-            AgencyNumber = account.Agency.Number,
+            AgencyNumber = account.AgencyNumber.Number,
             AccountNumber = account.AccountNumber.Number,
             TransactionPixLimit = newLimit,
         };

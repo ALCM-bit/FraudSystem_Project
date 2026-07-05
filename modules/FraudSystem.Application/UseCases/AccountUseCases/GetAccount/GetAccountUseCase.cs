@@ -17,7 +17,7 @@ public class GetAccountUseCase(IAccountRepository accountRepository) : IUseCase<
         return new GetAccountResponse()
         {
             Cpf = account.Cpf.Value,
-            Agency = account.Agency.Number,
+            Agency = account.AgencyNumber.Number,
             AccountNumber = account.AccountNumber.Number,
             TransactionPixLimit = account.TransactionPixLimit,
         };

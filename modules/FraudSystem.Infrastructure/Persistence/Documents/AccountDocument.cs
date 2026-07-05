@@ -18,7 +18,7 @@ public class AccountDocument
     
     public static AccountDocument FromDomain(Account account) => new()
     {
-        Agencia = account.Agency.Number,
+        Agencia = account.AgencyNumber.Number,
         AccountNumber = account.AccountNumber.Number,
         Cpf = account.Cpf.Value,
         TransactionPixLimit = account.TransactionPixLimit
@@ -26,7 +26,7 @@ public class AccountDocument
     
     public Account ToDomain() => new(
         new Cpf(Cpf),
-        new Agency(Agencia), 
+        new AgencyNumber(Agencia), 
         new AccountNumber(AccountNumber),
         TransactionPixLimit
     );

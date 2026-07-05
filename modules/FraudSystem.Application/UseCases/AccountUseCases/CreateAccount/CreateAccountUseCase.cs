@@ -9,7 +9,7 @@ public class CreateAccountUseCase(IAccountRepository accountRepository) : IUseCa
 {
     public async Task ExecuteAsync(CreateAccountRequest request)
     {
-        var account = new Account(new Cpf(request.Cpf), new Agency(request.Agency), new AccountNumber(request.AccountNumber), request.TransactionPixLimit);
+        var account = new Account(new Cpf(request.Cpf), new AgencyNumber(request.Agency), new AccountNumber(request.AccountNumber), request.TransactionPixLimit);
         await accountRepository.Create(account);
     }
 }

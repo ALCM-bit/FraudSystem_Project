@@ -2,11 +2,11 @@ using FraudSystem.Domain.Exceptions;
 
 namespace FraudSystem.Domain.ValueObjects;
 
-public sealed class Agency : ValueObject
+public sealed class AgencyNumber : ValueObject
 {
     public string Number { get; }
     
-    public Agency(string number)
+    public AgencyNumber(string number)
     {
         if (!IsValid(number))
         {
