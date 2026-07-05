@@ -37,7 +37,7 @@ public class PixLimit : ValueObject
             throw new DataException("The transaction amount cannot be negative or zero.");
         }
 
-        if (transactionAmount < Value)
+        if (transactionAmount > Value)
         {
             throw new DomainException("The amount requested exceeds the available pix limit.");
         }
