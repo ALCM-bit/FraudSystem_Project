@@ -1,0 +1,47 @@
+using System.Data;
+using FraudSystem.Domain.Exceptions;
+
+namespace FraudSystem.Domain.ValueObjects;
+
+public class PixLimit : ValueObject
+{
+    public decimal Value { get; }
+    
+    public PixLimit(decimal value)
+    {
+        if (IsValid(value))
+        {
+            Value = value;
+        }
+    }
+    
+    protected override IEnumerable<object> GetEqualityComponents()
+    {
+        yield return Value;
+    }
+
+    private bool IsValid(decimal value)
+    {
+        return value >= 0;
+    }
+
+    public PixLimit Update(decimal newAmount)
+    {
+        return new PixLimit(newAmount);
+    }
+    
+    public PixLimit Debit(decimal transactionAmount)
+    {
+        if (transactionAmount <= 0)
+        {
+            throw new DataException("The transaction amount cannot be negative or zero.");
+        }
+
+        if (transactionAmount < Value)
+        {
+            throw new DomainException("The amount requested exceeds the available pix limit.");
+        }
+        
+        return new PixLimit(Value - transactionAmount);
+    }
+}
