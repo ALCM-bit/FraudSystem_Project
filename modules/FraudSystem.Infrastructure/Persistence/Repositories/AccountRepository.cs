@@ -14,8 +14,31 @@ public class AccountRepository(IDynamoDBContext _dbContext, DynamoDbContext _con
 {
     public async Task Create(Account account)
     {
-        var document = AccountDocument.FromDomain(account);
-        await _dbContext.SaveAsync(document);
+        var request = new PutItemRequest
+        {
+            TableName = _context.TableName,
+            Item = new Dictionary<string, AttributeValue>
+            {
+
+                ["agencia"] = new AttributeValue { S = account.AgencyNumber.Number },
+                ["conta"] = new AttributeValue { S = account.AccountNumber.Number },
+                ["Cpf"] = new AttributeValue { S = account.Cpf.Value },
+                ["TransactionPixLimit"] = new AttributeValue
+                {
+                    N = account.TransactionPixLimit.Value.ToString(CultureInfo.InvariantCulture)
+                },
+            },
+            ConditionExpression = "attribute_not_exists(agencia) AND attribute_not_exists(conta)"
+        };
+
+        try
+        { 
+            await _context.Client.PutItemAsync(request);
+        }
+        catch (ConditionalCheckFailedException)
+        {
+            throw new AccountAlreadyExistsException("Account already exists");
+        }
     }
 
     public async Task<Account?> GetByAgencyAndAccount(string agency, string accountNumber)

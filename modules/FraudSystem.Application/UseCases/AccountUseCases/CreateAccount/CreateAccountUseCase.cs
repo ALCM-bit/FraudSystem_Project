@@ -1,5 +1,7 @@
+using FraudSystem.Application.Exceptions;
 using FraudSystem.Application.Interfaces.UseCase;
 using FraudSystem.Domain.Entities;
+using FraudSystem.Domain.Exceptions;
 using FraudSystem.Domain.Interfaces.Repository;
 using FraudSystem.Domain.ValueObjects;
 
@@ -16,6 +18,13 @@ public class CreateAccountUseCase(IAccountRepository accountRepository) : IUseCa
             new PixLimit(request.TransactionPixLimit)
             );
         
+        var accountInDataBase = await accountRepository.GetByAgencyAndAccount(request.AgencyNumber, request.AccountNumber);
+        
+        if (accountInDataBase is not null)
+        {
+            throw new AccountAlreadyExistsException("Account already exists");
+        }
+
         await accountRepository.Create(account);
     }
 }
