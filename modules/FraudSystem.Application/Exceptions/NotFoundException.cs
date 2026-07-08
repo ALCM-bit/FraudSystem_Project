@@ -1,4 +1,4 @@
-namespace FraudSystem.Domain.Exceptions;
+namespace FraudSystem.Application.Exceptions;
 
 public class NotFoundException : Exception
 {

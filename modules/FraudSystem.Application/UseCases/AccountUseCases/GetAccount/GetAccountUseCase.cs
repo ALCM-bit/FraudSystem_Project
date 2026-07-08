@@ -1,5 +1,5 @@
+using FraudSystem.Application.Exceptions;
 using FraudSystem.Application.Interfaces.UseCase;
-using FraudSystem.Domain.Exceptions;
 using FraudSystem.Domain.Interfaces.Repository;
 
 namespace FraudSystem.Application.UseCases.AccountUseCases.GetAccount;
