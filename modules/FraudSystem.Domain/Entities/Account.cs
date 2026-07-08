@@ -1,4 +1,3 @@
-using FraudSystem.Domain.Exceptions;
 using FraudSystem.Domain.ValueObjects;
 
 namespace FraudSystem.Domain.Entities;
@@ -23,9 +22,9 @@ public class Account :  IEquatable<Account>
         ((ReferenceEquals(this, other)) ||
          (AgencyNumber.Equals(other.AgencyNumber) && AccountNumber.Equals(other.AccountNumber)));
 
-    public void UpdatePixLimit(PixLimit pixLimit)
+    public void UpdatePixLimit(decimal newPixLimit)
     {
-        TransactionPixLimit =  pixLimit;
+        TransactionPixLimit = TransactionPixLimit.Update(newPixLimit);
     }
 
     public void DebitPixLimit(decimal transactionAmount)

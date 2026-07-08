@@ -1,4 +1,3 @@
-using System.Data;
 using FraudSystem.Domain.Exceptions;
 
 namespace FraudSystem.Domain.ValueObjects;
@@ -9,10 +8,12 @@ public class PixLimit : ValueObject
     
     public PixLimit(decimal value)
     {
-        if (IsValid(value))
+        if (!IsValid(value))
         {
-            Value = value;
+            throw new DomainException("The amount is invalid.");
         }
+        
+        Value = value;
     }
     
     protected override IEnumerable<object> GetEqualityComponents()
@@ -34,7 +35,7 @@ public class PixLimit : ValueObject
     {
         if (transactionAmount <= 0)
         {
-            throw new DataException("The transaction amount cannot be negative or zero.");
+            throw new DomainException("The transaction amount cannot be negative or zero.");
         }
 
         if (transactionAmount > Value)

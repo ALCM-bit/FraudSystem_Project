@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using FraudSystem.Domain.Exceptions;
 
 namespace FraudSystem.Domain.ValueObjects;
@@ -16,7 +17,10 @@ public sealed class AgencyNumber : ValueObject
         Number = number;
     }
 
-    private bool IsValid(string number) => number.Length > 0;
+    private bool IsValid(string number)
+    {
+        return !string.IsNullOrWhiteSpace(number) && Regex.IsMatch(number, @"^\d{4}$");
+    }
 
     protected override IEnumerable<object> GetEqualityComponents()
     {
