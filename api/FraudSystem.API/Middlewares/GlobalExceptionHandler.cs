@@ -1,3 +1,4 @@
+using FraudSystem.Application.Exceptions;
 using FraudSystem.Domain.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 
@@ -10,6 +11,8 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
     private static readonly List<ExceptionMapping> ExceptionMappings =
     [
         new (typeof(NotFoundException), StatusCodes.Status404NotFound, LogLevel.Warning),
+        new (typeof(ConflictException), StatusCodes.Status409Conflict, LogLevel.Warning),
+        new (typeof(AccountAlreadyExistsException), StatusCodes.Status409Conflict, LogLevel.Warning),
         new (typeof(DomainException), StatusCodes.Status400BadRequest, LogLevel.Warning),
     ];
 
