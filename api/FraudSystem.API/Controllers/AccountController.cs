@@ -18,11 +18,11 @@ public class AccountController(
     IUseCase<DeleteAccountRequest>  deleteAccountUseCase): ControllerBase
 {
     [HttpGet("{agencyNumber}/{accountNumber}")]
-    public async Task<IActionResult> GetAccount([FromRoute] string agency, [FromRoute] string accountNumber)
+    public async Task<IActionResult> GetAccount([FromRoute] string agencyNumber, [FromRoute] string accountNumber)
     {
         var request = new GetAccountRequest()
         {
-            Agency = agency,
+            Agency = agencyNumber,
             AccountNumber = accountNumber
         };
         
@@ -38,7 +38,7 @@ public class AccountController(
     }
 
     [HttpPatch("{agencyNumber}/{accountNumber}/limit")]
-    public async Task<IActionResult> PatchAccount([FromQuery] string agencyNumber, [FromQuery] string accountNumber, [FromBody] UpdateLimitBody body)
+    public async Task<IActionResult> PatchAccount([FromRoute] string agencyNumber, [FromRoute] string accountNumber, [FromBody] UpdateLimitBody body)
     {
         var request = new UpdateLimitRequest()
         {
@@ -52,11 +52,11 @@ public class AccountController(
     }
 
     [HttpDelete("{agencyNumber}/{accountNumber}")]
-    public async Task<IActionResult> DeleteAccount([FromRoute] string agency, [FromRoute] string accountNumber)
+    public async Task<IActionResult> DeleteAccount([FromRoute] string agencyNumber, [FromRoute] string accountNumber)
     {
         var request = new DeleteAccountRequest()
         {
-            Agency = agency,
+            Agency = agencyNumber,
             AccountNumber = accountNumber
         };
         
