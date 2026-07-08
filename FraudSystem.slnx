@@ -8,6 +8,7 @@
     <Project Path="modules/FraudSystem.Infrastructure/FraudSystem.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/FraudSystemProject.test/FraudSystemProject.test.csproj" />
+    <Project Path="tests/FraudSystemProject.Application.Tests/FraudSystemProject.Application.Tests.csproj" />
+    <Project Path="tests\FraudSystemProject.Domain.Tests\FraudSystemProject.Domain.Tests.csproj" />
   </Folder>
 </Solution>
