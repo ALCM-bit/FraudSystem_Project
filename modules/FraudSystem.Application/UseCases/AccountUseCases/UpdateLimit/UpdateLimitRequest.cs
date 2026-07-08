@@ -4,7 +4,7 @@ namespace FraudSystem.Application.UseCases.AccountUseCases.UpdateLimit;
 
 public class UpdateLimitRequest
 {
-    public string Agency { get; set; }
-    public string AccountNumber { get; set; }
-    public decimal NewLimit { get; set; }
+    public required string Agency { get; init; }
+    public required string AccountNumber { get; init; }
+    public required decimal NewLimit { get; init; }
 }

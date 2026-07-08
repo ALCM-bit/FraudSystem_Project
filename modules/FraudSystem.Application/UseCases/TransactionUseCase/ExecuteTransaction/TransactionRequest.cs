@@ -2,7 +2,7 @@ namespace FraudSystem.Application.UseCases.TransactionUseCase.ExecuteTransaction
 
 public class TransactionRequest
 {
-    public string AgencyNumber { get; set; }
-    public string AccountNumber { get; set; }
-    public decimal TransactionAmount { get; set; }
+    public required string AgencyNumber { get; init; }
+    public required string AccountNumber { get; init; }
+    public required decimal TransactionAmount { get; init; }
 }
