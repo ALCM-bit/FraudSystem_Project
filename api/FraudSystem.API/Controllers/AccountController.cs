@@ -22,7 +22,7 @@ public class AccountController(
     {
         var request = new GetAccountRequest()
         {
-            Agency = agencyNumber,
+            AgencyNumber = agencyNumber,
             AccountNumber = accountNumber
         };
         
