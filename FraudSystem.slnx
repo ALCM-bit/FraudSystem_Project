@@ -9,6 +9,8 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/FraudSystemProject.Application.Tests/FraudSystemProject.Application.Tests.csproj" />
+    <Project Path="tests/FraudSystemProject.Infrastructure.Tests/FraudSystemProject.Infrastructure.Tests.csproj" />
+    <Project Path="tests/FraudSystemProject.TestOrchestrator/FraudSystemProject.TestOrchestrator.csproj" />
     <Project Path="tests\FraudSystemProject.Domain.Tests\FraudSystemProject.Domain.Tests.csproj" />
   </Folder>
 </Solution>
