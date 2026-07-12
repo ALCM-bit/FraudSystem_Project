@@ -28,6 +28,11 @@ public class PixLimit : ValueObject
 
     public PixLimit Update(decimal newAmount)
     {
+        if (newAmount < 0)
+        {
+            throw new DomainException("The transaction amount cannot be negative.");
+        }
+        
         return new PixLimit(newAmount);
     }
     
