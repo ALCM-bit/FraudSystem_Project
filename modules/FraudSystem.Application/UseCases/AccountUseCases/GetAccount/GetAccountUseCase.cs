@@ -8,7 +8,7 @@ public class GetAccountUseCase(IAccountRepository accountRepository) : IUseCase<
 {
     public async Task<GetAccountResponse> ExecuteAsync(GetAccountRequest request)
     {
-        var account = await accountRepository.GetByAgencyAndAccount(request.Agency, request.AccountNumber);
+        var account = await accountRepository.GetByAgencyAndAccount(request.AgencyNumber, request.AccountNumber);
 
         if (account is null)
         {
@@ -17,7 +17,7 @@ public class GetAccountUseCase(IAccountRepository accountRepository) : IUseCase<
         return new GetAccountResponse()
         {
             Cpf = account.Cpf.Value,
-            Agency = account.AgencyNumber.Number,
+            AgencyNumber = account.AgencyNumber.Number,
             AccountNumber = account.AccountNumber.Number,
             TransactionPixLimit = account.TransactionPixLimit.Value,
         };

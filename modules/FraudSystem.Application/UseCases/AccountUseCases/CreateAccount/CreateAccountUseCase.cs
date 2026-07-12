@@ -11,12 +11,6 @@ public class CreateAccountUseCase(IAccountRepository accountRepository) : IUseCa
 {
     public async Task ExecuteAsync(CreateAccountRequest request)
     {
-        var account = new Account(
-            new Cpf(request.Cpf), 
-            new AgencyNumber(request.AgencyNumber), 
-            new AccountNumber(request.AccountNumber), 
-            new PixLimit(request.TransactionPixLimit)
-            );
         
         var accountInDataBase = await accountRepository.GetByAgencyAndAccount(request.AgencyNumber, request.AccountNumber);
         
@@ -24,6 +18,13 @@ public class CreateAccountUseCase(IAccountRepository accountRepository) : IUseCa
         {
             throw new AccountAlreadyExistsException("Account already exists");
         }
+        
+        var account = new Account(
+            new Cpf(request.Cpf), 
+            new AgencyNumber(request.AgencyNumber), 
+            new AccountNumber(request.AccountNumber), 
+            new PixLimit(request.TransactionPixLimit)
+            );
 
         await accountRepository.Create(account);
     }
